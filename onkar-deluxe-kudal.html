@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hotel Onkar Deluxe, Kudal – Lodging & Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;1,700&family=Archivo+Black&family=Archivo+Narrow:wght@700&family=Libre+Baskerville:ital,wght@0,700;1,400;1,700&family=Noto+Sans+Devanagari:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF7F4;--surface:#FFFFFF;--ink:#1D1320;--muted:#5B4E60;--line:#E9DEE4;--maroon:#7A1232;--plum:#3F1233;--indigo:#3B3A8F;--teal:#0F6F66;--chip:#F1E8EC;--cream:#FFF1F5;--btn:#7A1232;--btnink:#FFFFFF;--bt:#7A1232;
+--disp:"Archivo Black","Arial Black",Impact,"Noto Sans Devanagari",sans-serif;--serif:"Libre Baskerville",Georgia,"Noto Sans Devanagari",serif;--sans:"Archivo","Noto Sans Devanagari",system-ui,sans-serif;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150E14;--surface:#211620;--ink:#F7ECF1;--muted:#BBA9BA;--line:#3A2837;--chip:#2D1E2B;--cream:#2A1722;--btn:#B0224F;--bt:#F08AAE;--teal:#3CC3B2;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#150E14;--surface:#211620;--ink:#F7ECF1;--muted:#BBA9BA;--line:#3A2837;--chip:#2D1E2B;--cream:#2A1722;--btn:#B0224F;--bt:#F08AAE;--teal:#3CC3B2;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 126px)}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.5 var(--sans);max-width:640px;margin:0 auto;padding-bottom:calc(160px + env(safe-area-inset-bottom,0px))}
+/* ===== Header: recreation of the house signboard ===== */
+.hero{position:relative;background:var(--plum);color:#fff;padding:30px 20px 20px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 15% 0%,rgba(162,30,91,.55),transparent 60%),radial-gradient(80% 70% at 100% 100%,rgba(59,58,143,.55),transparent 60%)}
+.palm{position:absolute;width:150px;height:150px;opacity:.22;pointer-events:none}.palm.l{left:-34px;top:-14px}.palm.r{right:-34px;top:-14px;transform:scaleX(-1)}
+.board{position:relative;background:#fff;border-radius:10px;padding:18px 14px 14px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.35);outline:2px solid rgba(255,255,255,.9);outline-offset:-8px}
+.b-hotel{font:400 40px/1 var(--disp);letter-spacing:.5px;background:linear-gradient(90deg,#4B0A24,#8E1442);-webkit-background-clip:text;background-clip:text;color:transparent}
+.b-name{font:400 clamp(35px,10.8vw,50px)/1.02 var(--disp);letter-spacing:-.5px;margin-top:2px;background:linear-gradient(90deg,#6A0E2C,#9B1B52 50%,#3B3A8F);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:3px}
+.b-tsc{font:italic 700 15px/1.3 var(--serif);color:#2A2A2A;letter-spacing:.07em;margin-top:8px}
+.b-lr{font:700 clamp(17px,5.3vw,27px)/1.1 "Archivo Narrow","Arial Narrow","Noto Sans Devanagari",sans-serif;letter-spacing:.02em;white-space:nowrap;margin-top:8px;background:linear-gradient(90deg,#0F6F66,#118A5D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.b-veg{font:italic 700 clamp(18px,5.6vw,22px)/1.2 var(--sans);color:#8A1F72;margin-top:2px}
+.topl{position:relative;z-index:2;display:flex;justify-content:flex-end;margin:-12px 0 14px}
+.lsw{display:flex;gap:4px;background:rgba(255,255,255,.16);border-radius:99px;padding:3px}
+.lsw button{border:0;background:none;color:#fff;font:700 13px var(--sans);padding:7px 13px;border-radius:99px;cursor:pointer}
+.lsw button.on{background:#fff;color:#3F1233}
+.heroline{position:relative;text-align:center;margin-top:16px;color:#F3E6EE;font-weight:500;max-width:34ch;margin-left:auto;margin-right:auto}
+.acts{position:relative;display:flex;gap:8px;margin-top:16px}
+.acts a{flex:1;text-align:center;text-decoration:none;font:700 14px var(--sans);padding:12px 4px;border-radius:11px;background:#fff;color:#3F1233}
+.acts a.o{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+.scallop{height:13px;background:radial-gradient(circle at 13px 0,var(--plum) 12.5px,transparent 13px) 0 0/26px 13px repeat-x}
+/* ===== Tabs ===== */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:7;background:var(--bg);padding:14px 20px 10px}
+.tabs::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:-1}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--chip);border-radius:14px;padding:4px}
+.seg button{border:0;background:none;color:var(--muted);font:700 15px var(--sans);padding:11px;border-radius:11px;cursor:pointer}
+.seg button.on{background:var(--btn);color:var(--btnink)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.view{display:none}.view.on{display:block}
+.pad{padding:4px 20px 0}
+h2{font:700 24px/1.25 var(--serif)}
+.sub{color:var(--muted);font-size:14px;margin:2px 0 12px}
+/* offer list from the board */
+.offer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 20px}
+.offer div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 12px 11px 34px;font-weight:700;font-size:14.5px;position:relative}
+.offer div::before{content:"";position:absolute;left:12px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--teal)}
+/* rooms */
+.room{background:var(--surface);border:1px solid var(--line);border-radius:18px;margin-bottom:16px;overflow:hidden;box-shadow:0 6px 20px rgba(60,18,51,.08)}
+.rt{height:104px;background:linear-gradient(120deg,#6A0E2C,#8E1442 45%,#3B3A8F);display:flex;align-items:center;gap:16px;padding:0 20px;color:#fff;position:relative;overflow:hidden}
+.rt svg{width:92px;height:56px;flex:none}.rt span{font:700 12.5px var(--sans);letter-spacing:.1em;opacity:.92;text-transform:uppercase}
+.rt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rb{padding:16px 18px 18px}.rb h3{font:700 20px var(--serif)}
+.am{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}.am span{font-size:12.5px;background:var(--chip);padding:4px 11px;border-radius:99px;font-weight:600}
+.vars{display:flex;gap:8px;margin-bottom:14px}.vars button{min-height:40px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px var(--sans);cursor:pointer}
+.vars button.on{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.rrow{display:flex;justify-content:space-between;align-items:center}.rate{font:700 23px var(--serif)}.rate small{font:500 13px var(--sans);color:var(--muted)}
+.btn{border:0;background:var(--btn);color:var(--btnink);font:700 14px var(--sans);padding:11px 20px;border-radius:11px;cursor:pointer}
+.eat{margin:6px 0 16px;padding:14px 16px;border:2px dashed var(--teal);border-radius:14px;font-size:14.5px;display:flex;align-items:center;gap:12px;background:var(--cream)}
+.eat button,.stay button{margin-left:auto;flex:none;border:0;background:var(--btn);color:var(--btnink);font:700 13.5px var(--sans);padding:10px 16px;border-radius:10px;cursor:pointer}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.svc button{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14.5px var(--sans);padding:14px 10px;border-radius:14px;cursor:pointer;text-align:left}.svc button b{display:block;font-size:20px;margin-bottom:2px}
+.stay{display:flex;align-items:center;gap:14px;margin:4px 20px 0;padding:14px 16px;background:var(--cream);border:1px solid var(--line);border-radius:16px}.stay b{display:block}.stay span{font-size:13.5px;color:var(--muted)}
+/* menu */
+.search{padding:14px 20px 0}.msub{padding:12px 20px 0;color:var(--muted);font-size:14px;font-weight:600}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:500 16px var(--sans)}
+.today{margin:14px 20px 0;border-radius:20px;padding:16px 18px;background:linear-gradient(130deg,#6A0E2C,#8E1442 55%,#3B3A8F);color:#fff;box-shadow:0 8px 22px rgba(80,14,50,.3)}
+.today small{display:block;color:#9CF0E2;font:700 11.5px var(--sans);letter-spacing:.2em}
+.today h3{font:700 24px var(--serif);margin:6px 0 2px}.today p{font-size:14px;opacity:.92}.today .tr{display:flex;justify-content:space-between;align-items:center;margin-top:12px}.today .pr{font-size:22px}
+.today .step{background:#fff;color:#7A1232}.today .add{border-color:#fff;color:#fff}
+.cats{position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px);z-index:6;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:12px 20px;scrollbar-width:none;border-bottom:1px solid var(--line);margin-top:6px}
+.cats button{flex:none;border:0;background:var(--chip);color:var(--ink);font:600 14.5px var(--sans);padding:8px 15px;border-radius:99px;cursor:pointer}
+.cats button.on{background:var(--btn);color:var(--btnink);font-weight:700}
+section{padding:24px 20px 2px}
+section.chef{margin:14px 12px 0;background:var(--cream);border-radius:20px;padding:20px 12px 6px;border:1px solid var(--line)}
+.item{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.dot{flex:none;width:14px;height:14px;border:2px solid #1E9A4B;border-radius:3px;display:grid;place-items:center}.dot::after{content:"";width:6px;height:6px;border-radius:50%;background:#1E9A4B}
+.dot.nv{border-color:#C0392B}.dot.nv::after{background:#C0392B}
+.info{flex:1;min-width:0}.nm{font-weight:700}.ds{color:var(--muted);font-size:14px}
+.tag{margin-left:6px;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap;vertical-align:1px}
+.tag.chef{background:var(--teal);color:#fff}.tag.special{background:var(--btn);color:var(--btnink)}
+.buy{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.pr{font-weight:800}
+.add{border:2px solid var(--bt);background:transparent;color:var(--bt);font:700 14px var(--sans);padding:4px 16px;border-radius:99px;cursor:pointer}
+.step{display:flex;align-items:center;background:var(--btn);color:var(--btnink);border-radius:99px}
+.step button{border:0;background:none;color:inherit;font:700 18px var(--sans);width:32px;height:30px;cursor:pointer}.step span{min-width:18px;text-align:center;font-weight:700}
+.empty{padding:36px 20px;text-align:center;color:var(--muted)}
+/* shared bottom: location, review, language */
+.more{margin:22px 20px 0}
+.loc{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.loc .map{height:92px;background:linear-gradient(0deg,rgba(255,255,255,.0),rgba(255,255,255,0)),repeating-linear-gradient(35deg,var(--chip) 0 14px,transparent 14px 28px),var(--cream);display:grid;place-items:center;color:var(--btn)}
+.loc .map svg{width:36px;height:36px}
+.loc .lb{padding:14px 16px 16px}.loc h2{font-size:21px}.loc p{margin-top:6px;font-size:15px}.loc .mini{color:var(--muted);font-size:13.5px}
+.loc .row{display:flex;gap:8px;margin-top:14px}.loc .row a{flex:1;text-align:center;text-decoration:none;font:700 14px var(--sans);padding:12px 6px;border-radius:11px;background:var(--btn);color:var(--btnink)}.loc .row a.o{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.rcard{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14.5px;line-height:1.4;margin-top:14px}
+.rcard .st{font-size:26px}.rcard span{color:var(--muted);font-size:13px}
+.rbtn{margin-left:auto;flex:none;text-decoration:none;background:var(--btn);color:var(--btnink);font:700 13px var(--sans);padding:10px 14px;border-radius:10px;text-align:center}
+.lang{display:flex;align-items:center;gap:8px;margin-top:16px;color:var(--muted);font-size:14px;flex-wrap:wrap}
+.lang button{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14px var(--sans);padding:7px 14px;border-radius:99px;cursor:pointer}
+.lang button.on{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.foot{text-align:center;color:var(--muted);font-size:13px;padding:18px 20px 0}
+/* order bar & sheets */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;padding:0 12px calc(12px + env(safe-area-inset-bottom,0px));transform:translateY(130%);transition:transform .25s}.bar.show{transform:none}
+.panel{width:100%;max-width:616px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 8px 26px rgba(0,0,0,.3)}
+.ot{display:flex;gap:6px;margin-bottom:8px}
+.ot button,.sheet .mode button{flex:1;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 13.5px var(--sans);padding:8px 2px;border-radius:10px;cursor:pointer}
+.ot button.on,.sheet .mode button.on{border-color:var(--teal);background:var(--cream);font-weight:700}
+.go{width:100%;display:flex;justify-content:space-between;border:0;background:var(--btn);color:var(--btnink);font:700 16px var(--sans);padding:15px 18px;border-radius:14px;cursor:pointer}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;display:none}.scrim.show{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:640px;margin:0 auto;background:var(--bg);border-radius:22px 22px 0 0;padding:20px 22px calc(20px + env(safe-area-inset-bottom,0px));max-height:92%;overflow-y:auto;transform:translateY(105%);transition:transform .28s;visibility:hidden}
+.sheet.show{transform:none;visibility:visible}
+.sheet h3{font:700 24px var(--serif);margin-bottom:8px}.sheet label{display:block;font-size:14px;color:var(--muted);margin:12px 0 4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sheet .mode{display:flex;gap:8px;margin:12px 0 2px}
+.line{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.line .n{flex:1}.line .p{font-weight:800;min-width:56px;text-align:right}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:14px 0}
+.send{width:100%;border:0;background:#1FA855;color:#fff;font:700 16px var(--sans);padding:16px;border-radius:14px;cursor:pointer;margin-top:14px}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+.close{position:absolute;top:12px;right:14px;z-index:2;border:0;background:var(--chip);color:var(--ink);width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="palm" viewBox="0 0 170 170"><g fill="#fff"><path id="lf" d="M30 28C75 6 128 28 158 84C112 52 72 42 30 28Z"/><use href="#lf" transform="rotate(24 30 28)"/><use href="#lf" transform="rotate(50 30 28)"/><use href="#lf" transform="rotate(76 30 28)"/><use href="#lf" transform="rotate(-20 30 28)"/></g></symbol>
+<symbol id="i-bed2" viewBox="0 0 120 70"><g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 60V16"/><path d="M110 60V36"/><path d="M10 42H110"/><path d="M10 54H110"/><rect x="20" y="26" width="30" height="14" rx="6"/><rect x="56" y="26" width="30" height="14" rx="6"/></g></symbol>
+<symbol id="i-bed4" viewBox="0 0 120 70"><g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 62V12"/><path d="M6 36H58"/><path d="M6 50H58"/><path d="M58 62V28"/><path d="M62 62V12"/><path d="M62 36H114"/><path d="M62 50H114"/><path d="M114 62V28"/><rect x="12" y="22" width="18" height="10" rx="5"/><rect x="68" y="22" width="18" height="10" rx="5"/></g></symbol>
+<symbol id="i-deluxe" viewBox="0 0 120 70"><g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 62V30"/><path d="M110 62V44"/><path d="M10 46H110"/><path d="M10 56H110"/><rect x="20" y="34" width="32" height="12" rx="6"/><path d="M82 6l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/></g></symbol>
+<symbol id="i-dorm" viewBox="0 0 120 70"><g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 64V8M60 64V8M114 64V8"/><path d="M6 24H60M60 24H114M6 46H60M60 46H114"/><rect x="12" y="12" width="14" height="8" rx="4"/><rect x="66" y="12" width="14" height="8" rx="4"/><rect x="12" y="34" width="14" height="8" rx="4"/><rect x="66" y="34" width="14" height="8" rx="4"/></g></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+</defs></svg>
+
+<header class="hero">
+  <div class="topl"><div class="lsw" role="group" aria-label="Language"><button data-l="en" class="on">English</button><button data-l="mr">मराठी</button><button data-l="hi">हिंदी</button></div></div>
+  <svg class="palm l" aria-hidden="true"><use href="#palm"/></svg><svg class="palm r" aria-hidden="true"><use href="#palm"/></svg>
+  <!-- Logo: recreated from the hotel's own house board (white board, maroon-to-indigo gradient name, serif italic line, teal LODGING & RESTAURANT, purple Veg & Non Veg) -->
+  <div class="board" role="img" aria-label="Hotel Onkar Deluxe, Tourist Service Centre, Lodging and Restaurant, Veg and Non Veg">
+    <div class="b-hotel">Hotel</div>
+    <div class="b-name">Onkar Deluxe</div>
+    <div class="b-tsc">Tourist Service Centre</div>
+    <div class="b-lr">LODGING &amp; RESTAURANT</div>
+    <div class="b-veg">Veg &amp; Non Veg</div>
+  </div>
+  <p class="heroline">Comfortable rooms and homely Malvani meals in Udyamnager, Kudal.</p>
+  <div class="acts"><a href="tel:+917385294202">Call</a><a class="o" href="https://www.google.com/maps/search/?api=1&query=Hotel+Onkar+Deluxe+Udyamnagar+Kudal+Sindhudurg" target="_blank" rel="noopener">Directions</a><a class="o wal" href="https://api.whatsapp.com/send?phone=917385294202" target="_blank" rel="noopener">WhatsApp</a></div>
+</header>
+<div class="scallop"></div>
+
+<div class="tabs"><div class="seg" role="tablist"><button class="on" data-view="roomsV" role="tab">Rooms</button><button data-view="menuV" role="tab">Menu</button></div></div>
+
+<div class="view on" id="roomsV"><div class="pad">
+  <p class="sub" id="rsub" style="white-space:nowrap">Rates per night. Pick AC or Non-AC to see the rate.</p>
+  <div id="roomList"></div>
+  <h2>What we offer</h2><p class="sub">&nbsp;</p>
+  <div class="offer"><div>AC / Non-AC rooms</div><div>Double bed &amp; four bed rooms</div><div>Deluxe rooms</div><div>Dormitory</div><div>Conference hall</div><div>Veg &amp; non-veg restaurant</div></div>
+  <div class="eat"><span><b>Conference Hall</b><br>For meetings, events and group gatherings. Ask us for details.</span><button data-enq="8">Enquire</button></div>
+  <div class="eat"><span><b>Tourist Service Centre</b><br>Visiting Sindhudurg? Ask us for help with your trip.</span><button data-enq="9">Ask us</button></div>
+  <h2>Guest services</h2><p class="sub">Staying with us? Request anything from your phone.</p>
+  <div class="svc"><button data-svc="Housekeeping"><b>🧹</b>Housekeeping</button><button data-svc="Extra towels or bedding"><b>🛏️</b>Towels &amp; bedding</button><button data-svc="Wake-up call"><b>⏰</b>Wake-up call</button><button data-svc="Late check-out"><b>🕐</b>Late check-out</button></div>
+  <div class="eat"><span><b>Hungry?</b><br>Order to your room or pick up a parcel.</span><button data-view="menuV">See menu</button></div>
+</div></div>
+
+<div class="view" id="menuV">
+  <div class="stay"><div><b>Need a room tonight?</b><span>Comfortable rooms, right where you eat.</span></div><button data-view="roomsV">See rooms</button></div>
+  <p class="msub">Malvani-style homely meals: veg, non-veg and fish.</p>
+  <div class="today" id="today"></div>
+  <div class="search"><input id="q" type="search" placeholder="Search dishes, like fish or thali" aria-label="Search dishes"></div>
+  <div class="cats" id="cats"></div>
+  <div id="list"></div>
+</div>
+
+<div class="more">
+  <div class="loc"><div class="map"><svg aria-hidden="true"><use href="#i-pin"/></svg></div>
+    <div class="lb"><h2>Find us</h2>
+      <p>Udyamnager, Tal. Kudal, Dist. Sindhudurg, Maharashtra 416520. Near RSN Executive Inn.</p>
+      <div class="row"><a href="https://www.google.com/maps/search/?api=1&query=Hotel+Onkar+Deluxe+Udyamnagar+Kudal+Sindhudurg" target="_blank" rel="noopener">Get directions</a><a class="o" href="tel:+917385294202">Call us</a></div></div></div>
+  <div class="rcard"><div class="st">⭐</div><div><b>Enjoyed your stay or meal?</b><br><span>Your review helps other travellers find us.</span></div><a class="rbtn" href="https://www.google.com/maps/search/?api=1&query=Hotel+Onkar+Deluxe+Udyamnagar+Kudal+Sindhudurg" target="_blank" rel="noopener">Rate us on Google</a></div>
+  <div class="lang"><span>Language / भाषा</span><div id="lang" style="display:flex;gap:8px"><button data-l="en" class="on">English</button><button data-l="mr">मराठी</button><button data-l="hi">हिंदी</button></div></div>
+</div>
+<p class="foot">Hotel Onkar Deluxe · Udyamnager, Kudal</p>
+<p class="foot" style="padding-top:6px;font-weight:700">Demo made by D.Y Auxiliaries</p>
+
+<div class="bar" id="bar"><div class="panel">
+  <div class="ot" id="ot"><button data-m="Dine in" class="on">Dine in</button><button data-m="Room">To my room</button><button data-m="Pickup">Pickup</button></div>
+  <button class="go" id="openCart"><span id="cnt"></span><span id="barTotal"></span></button>
+</div></div>
+<div class="scrim" id="scrim"></div>
+
+<div class="sheet" id="cart" role="dialog" aria-label="Your order">
+  <button class="close" data-close aria-label="Close">✕</button>
+  <h3>Your order</h3><div id="lines"></div>
+  <div class="mode" id="mode"><button data-m="Dine in" class="on">Dine in</button><button data-m="Room">To my room</button><button data-m="Pickup">Pickup</button></div>
+  <div class="two"><div><label for="nmI">Your name</label><input id="nmI" placeholder="Name"></div>
+  <div id="locW"><label for="loc" id="locL">Table no.</label><input id="loc" inputmode="numeric" placeholder="e.g. 6"></div>
+  <div id="arrW" style="display:none"><label for="arr">I will arrive in</label><select id="arr"><option>15 minutes</option><option>30 minutes</option><option>45 minutes</option><option>1 hour</option><option>Ready now</option></select></div></div>
+  <label for="pref">Preference</label><select id="pref"><option>Regular</option><option>Less spicy</option><option>Jain (no onion or garlic)</option></select>
+  <label for="cn">Note for the kitchen</label><textarea id="cn" rows="2" placeholder="Less oil, extra roti, etc."></textarea>
+  <div class="total"><span>Total</span><span id="grand"></span></div>
+  <button class="send" id="sendOrd">Send order to the kitchen</button>
+  <p class="note">Your order goes straight to our kitchen on WhatsApp. Pay at the counter or on delivery.</p>
+  <div class="eat" id="upsell" style="margin-top:16px"><span><b>Need a room tonight?</b><br>Rest after your meal, rooms are right here.</span><button data-enq="">Enquire</button></div>
+</div>
+
+<div class="sheet" id="done" role="dialog" aria-label="Send on WhatsApp">
+  <button class="close" data-close aria-label="Close">✕</button>
+  <h3>Almost done</h3>
+  <p class="note" style="text-align:left;margin:0 0 12px">Tap the green button, then press Send inside WhatsApp so the hotel receives it.</p>
+  <a class="send" id="waLink" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Open WhatsApp</a>
+  <p class="note" id="waHint" style="min-height:20px;margin:8px 0 0"></p>
+  <button class="btn" id="copyBtn" style="width:100%;margin-top:10px;padding:14px">Copy text</button>
+  <a class="btn" href="tel:+917385294202" style="display:block;text-align:center;text-decoration:none;margin-top:10px;padding:14px">Call us instead</a>
+  <textarea id="preview" rows="6" readonly style="margin-top:12px"></textarea>
+  <p class="note">If WhatsApp does not open, copy the text and send it to +91 73852 94202.</p>
+</div>
+
+<div class="sheet" id="enq" role="dialog" aria-label="Enquiry">
+  <button class="close" data-close aria-label="Close">✕</button>
+  <h3>Enquiry</h3>
+  <label for="en">Your name</label><input id="en" placeholder="Full name">
+  <div class="two"><div><label for="ci">Check-in</label><input id="ci" type="date"></div><div><label for="co">Check-out</label><input id="co" type="date"></div></div>
+  <div class="two"><div><label for="gu">Guests</label><select id="gu"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select></div><div><label for="rt">Room</label><select id="rt"></select></div></div>
+  <label for="enote">Anything else?</label><textarea id="enote" rows="2" placeholder="Late arrival, extra bed, etc."></textarea>
+  <button class="send" id="sendEnq">Send enquiry on WhatsApp</button>
+  <p class="note">This is an enquiry, not a confirmed booking. We reply with availability and final rate.</p>
+</div>
+
+<div class="sheet" id="svcS" role="dialog" aria-label="Guest request">
+  <button class="close" data-close aria-label="Close">✕</button>
+  <h3 id="svcT">Guest request</h3>
+  <div class="two"><div><label for="sr">Room no.</label><input id="sr" inputmode="numeric" placeholder="e.g. 204"></div><div><label for="sn">Your name</label><input id="sn" placeholder="Name"></div></div>
+  <label for="sx">Details (optional)</label><textarea id="sx" rows="2" placeholder="Time or any other detail"></textarea>
+  <button class="send" id="sendSvc">Send request on WhatsApp</button>
+  <p class="note">Our front desk gets your request straight away.</p>
+</div>
+
+<script>
+const CUR="₹",WA="917385294202",HOTEL="Hotel Onkar Deluxe, Kudal";
+/* Room types come from the hotel board: AC / Non-AC, Double Bed, Four Bed, Deluxe Room, Dormitory.
+   Rates are SAMPLE. To use a real room photo add  img:"photo.jpg"  to a room. */
+const ROOMS=[
+ {n:"Double Bed Room",ic:"bed2",am:["Double bed","AC or Non-AC"],v:[["Non-AC",800],["AC",1300]]},
+ {n:"Four Bed Room",ic:"bed4",am:["Four beds","Families and groups"],v:[["Non-AC",1600],["AC",2200]]},
+ {n:"Deluxe Room",ic:"deluxe",am:["Deluxe category","AC"],v:[["AC",1800]]},
+ {n:"Dormitory",ic:"dorm",am:["Shared hall","Budget stay"],v:[["Per bed",300,"/ bed"]]}];
+const EXTRA=["Conference hall","Tourist service help"];       /* enquiry options 8 and 9 */
+const CATS=[["chef","Chef’s Choice","Picked by our kitchen"],["home","Malvani Homely Meals","Thali, the way it is cooked at home"],["fish","Fish & Seafood","Fresh coastal catch"],["nv","Non-Veg Mains","Slow cooked favourites"],["veg","Vegetarian","Cooked fresh to order"],["snk","Breakfast & Snacks","Served through the day"],["rice","Rice & Breads",""],["drk","Drinks & Sweets",""]];
+// [name, description, price, category, tag, nonveg]   tag: chef | special   (SAMPLE prices)
+const FOOD=[
+ ["Malvani Fish Thali","Fried fish, fish curry, rice, bhakri, sol kadhi",280,"home","chef",1],["Chicken Thali","Malvani chicken curry, vade or bhakri, rice, sol kadhi",250,"home","chef",1],["Veg Thali","Two vegetables, usal, dal, rice, bhakri, sol kadhi",170,"home"],["Mini Thali","Dal, rice, vegetable, two chapati",120,"home"],
+ ["Bangda Fry","Mackerel, coastal masala, rava coating",160,"fish","",1],["Surmai Fry","Kingfish slice, crisp and spiced",260,"fish","special",1],["Pomfret Fry","Whole pomfret, Malvani masala",300,"fish","",1],["Prawns Masala","Fresh prawns in coconut masala",320,"fish","special",1],["Fish Curry Rice","Tangy coconut fish curry with rice",180,"fish","",1],
+ ["Chicken Sukka with Vade","Dry Malvani chicken, fluffy vade",260,"nv","chef",1],["Malvani Chicken Curry","Roasted spice and coconut gravy",230,"nv","",1],["Egg Curry","Home-style egg masala",150,"nv","",1],["Mutton Sukka","Slow cooked, dry roasted masala",360,"nv","special",1],
+ ["Paneer Masala","Soft paneer in rich gravy",200,"veg"],["Dal Tadka","Yellow dal, ghee tempering",140,"veg"],["Veg Kolhapuri","Spicy mixed vegetables",180,"veg"],["Usal Pav","Sprouts curry with pav",70,"veg"],
+ ["Misal Pav","Spicy sprouts curry, farsan, two pav",70,"snk","chef"],["Poha","Light, with peanuts and lemon",40,"snk"],["Batata Vada (2)","Hot potato fritters, chutney",40,"snk"],["Egg Bhurji Pav","Spiced scrambled eggs, buttered pav",80,"snk","",1],["Bread Omelette","Two eggs, buttered toast",60,"snk","",1],
+ ["Steamed Rice","",60,"rice"],["Jeera Rice","Steamed rice with cumin",100,"rice"],["Bhakri","Jowar or rice flour",20,"rice"],["Chapati","",15,"rice"],["Vade (2)","Fluffy fried Malvani bread",40,"rice"],
+ ["Sol Kadhi","Kokum and coconut milk",40,"drk"],["Masala Chai","Hot, freshly brewed",20,"drk"],["Coffee","",30,"drk"],["Kokum Sarbat","Cooling Konkan drink",50,"drk"],["Buttermilk","Chilled and spiced",30,"drk"]];
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cart={},count=()=>Object.values(cart).reduce((a,b)=>a+b,0),total=()=>Object.entries(cart).reduce((a,[k,v])=>a+FOOD[k][2]*v,0);let mode="Dine in",svc="";
+const rv={};const TAGS={chef:"Chef’s Choice",special:"House Special"};
+function ctl(k){const n=cart[k]||0;return n?`<span class="step"><button data-a="-1" data-k="${k}" aria-label="Remove one">−</button><span>${n}</span><button data-a="1" data-k="${k}" aria-label="Add one">+</button></span>`:`<button class="add" data-a="1" data-k="${k}">Add</button>`}
+function row(f,k,hide){return `<div class="item"><span class="dot ${f[5]?"nv":""}" title="${f[5]?"Non-vegetarian":"Vegetarian"}"></span><div class="info"><div class="nm">${esc(f[0])}${f[4]&&!hide?`<span class="tag ${f[4]}">${TAGS[f[4]]}</span>`:""}</div>${f[1]?`<div class="ds">${esc(f[1])}</div>`:""}</div><div class="buy"><span class="pr">${CUR}${f[2]}</span><span data-k="${k}">${ctl(k)}</span></div></div>`}
+function render(term=""){term=term.trim().toLowerCase();let h="",chips="";
+  CATS.forEach(([id,t,s])=>{const rows=FOOD.map((f,k)=>[f,k]).filter(([f])=>(id=="chef"?f[4]=="chef":f[3]==id)&&(!term||(f[0]+" "+f[1]).toLowerCase().includes(term)));
+    if(!rows.length)return;chips+=`<button data-go="${id}">${t}</button>`;
+    h+=`<section id="${id}" class="${id=="chef"?"chef":""}"><h2>${t}</h2>${s?`<p class="sub">${s}</p>`:""}${rows.map(([f,k])=>row(f,k,id=="chef")).join("")}</section>`;});
+  $("list").innerHTML=h||`<p class="empty">Nothing matches “${esc(term)}”. Try “fish” or “thali”.</p>`;
+  $("cats").innerHTML=chips;const f=$("cats").firstChild;if(f)f.classList.add("on");}
+const T=FOOD.findIndex(f=>f[0]==="Malvani Fish Thali");
+function renderToday(){const f=FOOD[T];$("today").innerHTML=`<small>TODAY’S SPECIAL</small><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p><div class="tr"><span class="pr">${CUR}${f[2]}</span><span data-k="${T}">${ctl(T)}</span></div>`;}
+function roomCard(r,i){const v=r.v[rv[i]||0];
+  return `<div class="room" id="r${i}"><div class="rt">${r.img?`<img src="${esc(r.img)}" alt="${esc(r.n)}">`:`<svg viewBox="0 0 120 70" aria-hidden="true"><use href="#i-${r.ic}"/></svg><span>${esc(r.n)}</span>`}</div>
+  <div class="rb"><h3>${r.n}</h3><div class="am">${r.am.map(a=>`<span>${a}</span>`).join("")}</div>
+  ${r.v.length>1?`<div class="vars" role="group">${r.v.map((x,j)=>`<button data-rv="${i}" data-j="${j}" class="${(rv[i]||0)===j?"on":""}">${x[0]}</button>`).join("")}</div>`:""}
+  <div class="rrow"><div class="rate" data-rate="${i}">${CUR}${v[1].toLocaleString("en-IN")} <small>${v[2]||"/ night"}</small></div><button class="btn" data-enq="${i}">Enquire</button></div></div></div>`}
+function setRate(i){const r=ROOMS[i],v=r.v[rv[i]||0];document.querySelector(`[data-rate="${i}"]`).innerHTML=`${CUR}${v[1].toLocaleString("en-IN")} <small>${v[2]||"/ night"}</small>`;}
+$("roomList").innerHTML=ROOMS.map(roomCard).join("");
+$("rt").innerHTML=ROOMS.map((r,i)=>`<option value="${i}">${r.n}</option>`).join("")+EXTRA.map((e,j)=>`<option value="${8+j}">${e}</option>`).join("");
+function show(v){["menuV","roomsV"].forEach(x=>$(x).classList.toggle("on",x===v));document.querySelectorAll(".seg button").forEach(b=>b.classList.toggle("on",b.dataset.view===v));scrollTo({top:0,behavior:"smooth"});}
+function setMode(m){mode=m;document.querySelectorAll("#ot button,#mode button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+  $("locW").style.display=m=="Pickup"?"none":"block";$("arrW").style.display=m=="Pickup"?"block":"none";
+  $("locL").textContent=m=="Room"?"Room no.":"Table no.";$("loc").placeholder=m=="Room"?"e.g. 204":"e.g. 6";$("upsell").style.display=m=="Room"?"none":"flex";}
+function refresh(){const n=count(),any=["cart","enq","done","svcS"].some(s=>$(s).classList.contains("show"));$("bar").classList.toggle("show",n>0&&!any);
+  $("cnt").textContent=`View order · ${n} ${n==1?"item":"items"}`;$("barTotal").textContent=CUR+total();
+  $("lines").innerHTML=Object.entries(cart).map(([k,v])=>`<div class="line"><span class="n">${esc(FOOD[k][0])}</span><span class="step"><button data-a="-1" data-k="${k}" aria-label="Remove one">−</button><span>${v}</span><button data-a="1" data-k="${k}" aria-label="Add one">+</button></span><span class="p">${CUR}${FOOD[k][2]*v}</span></div>`).join("");
+  $("grand").textContent=CUR+total();if(!n&&$("cart").classList.contains("show"))open(null);}
+function change(k,d){cart[k]=Math.max(0,(cart[k]||0)+d);if(!cart[k])delete cart[k];document.querySelectorAll(`#menuV span[data-k="${k}"]`).forEach(e=>e.innerHTML=ctl(k));refresh();}
+function open(id){["cart","enq","done","svcS"].forEach(s=>$(s).classList.toggle("show",s===id));$("scrim").classList.toggle("show",!!id);refresh();}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.l)return setLang(b.dataset.l);
+  if(b.dataset.a)return change(b.dataset.k,+b.dataset.a);
+  if(b.dataset.rv!==undefined){const i=+b.dataset.rv;rv[i]=+b.dataset.j;b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));return setRate(i);}
+  if(b.dataset.m)return setMode(b.dataset.m);
+  if(b.dataset.svc){svc=b.dataset.svc;$("svcT").textContent=svc;return open("svcS");}
+  if(b.dataset.enq!==undefined){if(b.dataset.enq!=="")$("rt").value=b.dataset.enq;return open("enq");}
+  if(b.dataset.view){open(null);return show(b.dataset.view);}
+  if(b.dataset.go){const el=$(b.dataset.go);if(el)el.scrollIntoView({behavior:"smooth"});return;}
+  if(b.hasAttribute("data-close"))open(null);});
+$("scrim").onclick=()=>open(null);$("openCart").onclick=()=>open("cart");$("q").addEventListener("input",()=>render($("q").value));
+addEventListener("scroll",()=>{if(!$("menuV").classList.contains("on"))return;let cur=null;CATS.forEach(([id])=>{const el=$(id);if(el&&el.getBoundingClientRect().top<150)cur=id});
+  if(cur)[...$("cats").children].forEach(b=>b.classList.toggle("on",b.dataset.go===cur));},{passive:true});
+/* ---- WhatsApp: opens the app directly on phones, with a copy/call fallback ---- */
+const MOB=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const webWA=t=>`https://api.whatsapp.com/send?phone=${WA}${t?"&text="+encodeURIComponent(t):""}`;
+const appWA=t=>`whatsapp://send?phone=${WA}${t?"&text="+encodeURIComponent(t):""}`;
+function goWA(t){if(!MOB){window.open(webWA(t),"_blank");return;}
+  $("waHint").textContent="Opening WhatsApp…";location.href=appWA(t);
+  setTimeout(()=>{if(document.visibilityState==="visible")$("waHint").textContent="Not opening? Tap Copy text below and paste it in WhatsApp.";},2000);}
+const wa=t=>{$("waLink").href=webWA(t);$("preview").value=t;$("waHint").textContent="";open("done");};
+$("waLink").addEventListener("click",e=>{if(MOB){e.preventDefault();goWA($("preview").value);}});
+document.addEventListener("click",e=>{const a=e.target.closest("a.wal");if(a&&MOB){e.preventDefault();goWA("");}});
+$("copyBtn").onclick=()=>{const p=$("preview");p.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}
+  if(!ok&&navigator.clipboard)navigator.clipboard.writeText(p.value).catch(()=>{});$("copyBtn").textContent="Copied. Now paste it in WhatsApp";};
+$("sendOrd").onclick=()=>{const loc=$("loc").value.trim();if(mode=="Room"&&!loc){$("loc").focus();return;}
+  const type=mode=="Room"?"Deliver to room "+loc:mode=="Dine in"?"Dine in"+(loc?" · Table "+loc:""):"Pickup · arriving in "+$("arr").value;
+  let t=`*New order – ${HOTEL}*\nOrder type: ${type}${$("nmI").value.trim()?"\nName: "+$("nmI").value.trim():""}\n\n`;
+  t+=Object.entries(cart).map(([k,v])=>`${v} x ${FOOD[k][0]} – ${CUR}${FOOD[k][2]*v}`).join("\n")+`\n\nPreference: ${$("pref").value}${$("cn").value.trim()?"\nNote: "+$("cn").value.trim():""}\n*Total: ${CUR}${total()}*`;wa(t);};
+$("sendEnq").onclick=()=>{const n=$("en").value.trim();if(!n){$("en").focus();return;}
+  const i=+$("rt").value;const what=i>=8?EXTRA[i-8]:`${ROOMS[i].n} (${ROOMS[i].v[rv[i]||0][0]}, ${CUR}${ROOMS[i].v[rv[i]||0][1]})`;
+  wa(`*Enquiry – ${HOTEL}*\nName: ${n}\nFor: ${what}\nCheck-in: ${$("ci").value||"to be decided"}\nCheck-out: ${$("co").value||"to be decided"}\nGuests: ${$("gu").value}${$("enote").value.trim()?"\nNote: "+$("enote").value.trim():""}`);};
+$("sendSvc").onclick=()=>{const r=$("sr").value.trim();if(!r){$("sr").focus();return;}
+  wa(`*Guest request – ${HOTEL}*\nRequest: ${svc}\nRoom: ${r}${$("sn").value.trim()?"\nName: "+$("sn").value.trim():""}${$("sx").value.trim()?"\nDetails: "+$("sx").value.trim():""}`);};
+/* ---- Language switch: English / Marathi / Hindi. Orders and enquiries sent to WhatsApp always stay in English. ---- */
+const L=[
+["Hotel","हॉटेल","होटल"],["Onkar Deluxe","ओंकार डिलक्स","ओंकार डिलक्स"],["Tourist Service Centre","टुरिस्ट सर्व्हिस सेंटर","टूरिस्ट सर्विस सेंटर"],["LODGING & RESTAURANT","लॉजिंग व रेस्टॉरंट","लॉजिंग एवं रेस्टोरेंट"],["Veg & Non Veg","शाकाहारी व मांसाहारी","शाकाहारी और मांसाहारी"],
+["Comfortable rooms and homely Malvani meals in Udyamnager, Kudal.","आरामदायी खोल्या आणि घरगुती मालवणी जेवण, उद्यमनगर, कुडाळ.","आरामदायक कमरे और घर जैसा मालवणी खाना, उद्यमनगर, कुडाल।"],
+["Call","कॉल करा","कॉल करें"],["Directions","दिशा","रास्ता"],["Rooms","खोल्या","कमरे"],["Menu","मेनू","मेन्यू"],
+["Rates per night. Pick AC or Non-AC to see the rate.","प्रति रात्र दर. एसी/नॉन-एसी निवडा.","प्रति रात का किराया। एसी/नॉन-एसी चुनें।"],
+["Double Bed Room","डबल बेड रूम","डबल बेड रूम"],["Four Bed Room","फोर बेड रूम","फोर बेड रूम"],["Deluxe Room","डिलक्स रूम","डिलक्स रूम"],["Dormitory","डॉर्मिटरी","डॉरमेट्री"],
+["Double bed","डबल बेड","डबल बेड"],["AC or Non-AC","एसी किंवा नॉन-एसी","एसी या नॉन-एसी"],["Four beds","चार बेड","चार बेड"],["Families and groups","कुटुंब आणि समूहांसाठी","परिवार और समूह के लिए"],["Deluxe category","डिलक्स श्रेणी","डिलक्स श्रेणी"],["AC","एसी","एसी"],["Non-AC","नॉन-एसी","नॉन-एसी"],["Shared hall","सामायिक हॉल","साझा हॉल"],["Budget stay","बजेट मुक्काम","बजट ठहराव"],["Per bed","प्रति बेड","प्रति बेड"],
+["/ night","/ रात्र","/ रात"],["/ bed","/ बेड","/ बेड"],["Enquire","चौकशी","पूछताछ"],
+["What we offer","आम्ही काय देतो","हम क्या देते हैं"],["AC / Non-AC rooms","एसी / नॉन-एसी खोल्या","एसी / नॉन-एसी कमरे"],["Double bed & four bed rooms","डबल बेड आणि फोर बेड खोल्या","डबल बेड और फोर बेड कमरे"],["Deluxe rooms","डिलक्स खोल्या","डिलक्स कमरे"],["Conference hall","कॉन्फरन्स हॉल","कॉन्फ्रेंस हॉल"],["Veg & non-veg restaurant","शाकाहारी व मांसाहारी रेस्टॉरंट","शाकाहारी और मांसाहारी रेस्टोरेंट"],
+["Conference Hall","कॉन्फरन्स हॉल","कॉन्फ्रेंस हॉल"],["For meetings, events and group gatherings. Ask us for details.","बैठका, कार्यक्रम आणि समूहांसाठी. अधिक माहितीसाठी विचारा.","मीटिंग, कार्यक्रम और समूह के लिए। जानकारी के लिए पूछें।"],
+["Visiting Sindhudurg? Ask us for help with your trip.","सिंधुदुर्गला भेट देताय? प्रवासासाठी आम्हाला विचारा.","सिंधुदुर्ग घूमने आ रहे हैं? यात्रा में मदद के लिए हमसे पूछें।"],["Ask us","विचारा","पूछें"],
+["Guest services","पाहुण्यांसाठी सेवा","अतिथि सेवाएँ"],["Staying with us? Request anything from your phone.","आमच्याकडे मुक्कामी आहात? फोनवरून काहीही मागवा.","हमारे यहाँ ठहरे हैं? अपने फोन से कुछ भी मँगवाएँ।"],
+["Housekeeping","हाऊसकीपिंग","हाउसकीपिंग"],["Towels & bedding","टॉवेल आणि बिछाना","तौलिए और बिस्तर"],["Wake-up call","वेक-अप कॉल","वेक-अप कॉल"],["Late check-out","उशिरा चेक-आउट","लेट चेक-आउट"],
+["Hungry?","भूक लागली?","भूख लगी है?"],["Order to your room or pick up a parcel.","खोलीत मागवा किंवा पार्सल घ्या.","कमरे में मँगवाएँ या पार्सल ले जाएँ।"],["See menu","मेनू पहा","मेन्यू देखें"],
+["Need a room tonight?","आज रात्री खोली हवी आहे?","आज रात के लिए कमरा चाहिए?"],["Comfortable rooms, right where you eat.","जिथे जेवता तिथेच आरामदायी खोल्या.","जहाँ खाते हैं, वहीं आरामदायक कमरे।"],["See rooms","खोल्या पहा","कमरे देखें"],
+["Malvani-style homely meals: veg, non-veg and fish.","मालवणी पद्धतीचे घरगुती जेवण: शाकाहारी, मांसाहारी आणि मच्छी.","मालवणी शैली का घर जैसा खाना: शाकाहारी, मांसाहारी और मछली।"],
+["TODAY’S SPECIAL","आजचे स्पेशल","आज का स्पेशल"],["Add","जोडा","जोड़ें"],["Chef’s Choice","शेफची आवड","शेफ की पसंद"],["House Special","हाऊस स्पेशल","हाउस स्पेशल"],["Picked by our kitchen","आमच्या किचनची निवड","हमारे किचन की पसंद"],
+["Malvani Homely Meals","मालवणी घरगुती जेवण","मालवणी घरेलू भोजन"],["Thali, the way it is cooked at home","घरी बनवतात तशी थाळी","घर जैसी थाली"],["Fish & Seafood","मच्छी आणि सी-फूड","मछली और सीफूड"],["Fresh coastal catch","ताजी कोकणी मासळी","ताज़ी तटीय मछली"],
+["Non-Veg Mains","मांसाहारी जेवण","मांसाहारी मुख्य व्यंजन"],["Slow cooked favourites","हळू शिजवलेले आवडते पदार्थ","धीमी आँच पर पके पसंदीदा"],["Vegetarian","शाकाहारी","शाकाहारी"],["Cooked fresh to order","ऑर्डरनुसार ताजे","ऑर्डर पर ताज़ा"],
+["Breakfast & Snacks","नाश्ता आणि स्नॅक्स","नाश्ता और स्नैक्स"],["Served through the day","दिवसभर उपलब्ध","दिन भर उपलब्ध"],["Rice & Breads","भात आणि भाकरी-पोळी","चावल और रोटी"],["Drinks & Sweets","पेये आणि मिठाई","पेय और मिठाई"],
+["Malvani Fish Thali","मालवणी फिश थाळी","मालवणी फिश थाली"],["Chicken Thali","चिकन थाळी","चिकन थाली"],["Veg Thali","व्हेज थाळी","वेज थाली"],["Mini Thali","मिनी थाळी","मिनी थाली"],["Bangda Fry","बांगडा फ्राय","बांगड़ा फ्राई"],["Surmai Fry","सुरमई फ्राय","सुरमई फ्राई"],["Pomfret Fry","पापलेट फ्राय","पॉम्फ्रेट फ्राई"],["Prawns Masala","कोळंबी मसाला","झींगा मसाला"],["Fish Curry Rice","फिश करी राईस","फिश करी राइस"],
+["Chicken Sukka with Vade","चिकन सुक्का वडे","चिकन सुक्का वड़े"],["Malvani Chicken Curry","मालवणी चिकन करी","मालवणी चिकन करी"],["Egg Curry","अंडा करी","अंडा करी"],["Mutton Sukka","मटण सुक्का","मटन सुक्का"],["Paneer Masala","पनीर मसाला","पनीर मसाला"],["Dal Tadka","दाल तडका","दाल तड़का"],["Veg Kolhapuri","व्हेज कोल्हापुरी","वेज कोल्हापुरी"],["Usal Pav","उसळ पाव","उसल पाव"],
+["Misal Pav","मिसळ पाव","मिसल पाव"],["Poha","पोहे","पोहा"],["Batata Vada (2)","बटाटा वडा (२)","बटाटा वड़ा (2)"],["Egg Bhurji Pav","अंडा भुर्जी पाव","अंडा भुर्जी पाव"],["Bread Omelette","ब्रेड ऑम्लेट","ब्रेड ऑमलेट"],["Steamed Rice","वाफवलेला भात","उबले चावल"],["Jeera Rice","जिरा राईस","जीरा राइस"],["Bhakri","भाकरी","भाकरी"],["Chapati","चपाती","चपाती"],["Vade (2)","वडे (२)","वड़े (2)"],
+["Sol Kadhi","सोलकढी","सोलकढ़ी"],["Masala Chai","मसाला चहा","मसाला चाय"],["Coffee","कॉफी","कॉफी"],["Kokum Sarbat","कोकम सरबत","कोकम शरबत"],["Buttermilk","ताक","छाछ"],
+["Demo made by D.Y Auxiliaries","डेमो तयार केला: D.Y Auxiliaries","डेमो निर्माता: D.Y Auxiliaries"],["Find us","आम्हाला शोधा","हमें खोजें"],["Udyamnager, Tal. Kudal, Dist. Sindhudurg, Maharashtra 416520. Near RSN Executive Inn.","उद्यमनगर, ता. कुडाळ, जि. सिंधुदुर्ग, महाराष्ट्र 416520. आरएसएन एक्झिक्युटिव्ह इनजवळ.","उद्यमनगर, तह. कुडाल, जि. सिंधुदुर्ग, महाराष्ट्र 416520। आरएसएन एग्जीक्यूटिव इन के पास।"],
+["Get directions","दिशा मिळवा","रास्ता पाएँ"],["Call us","कॉल करा","कॉल करें"],["Enjoyed your stay or meal?","तुम्हाला आमचा मुक्काम किंवा जेवण आवडले?","ठहराव या खाना पसंद आया?"],["Your review helps other travellers find us.","तुमच्या रिव्ह्यूमुळे इतर प्रवाशांना आम्ही सापडतो.","आपका रिव्यू दूसरे यात्रियों को हमें खोजने में मदद करता है।"],["Rate us on Google","Google वर रेट करा","Google पर रेट करें"],
+["Dine in","इथेच जेवा","यहीं खाएँ"],["To my room","माझ्या खोलीत","मेरे कमरे में"],["Pickup","पार्सल / पिकअप","पार्सल / पिकअप"],["Your order","तुमची ऑर्डर","आपका ऑर्डर"],["Your name","तुमचे नाव","आपका नाम"],["Table no.","टेबल क्र.","टेबल नं."],["Room no.","खोली क्र.","कमरा नं."],["I will arrive in","मी इतक्या वेळात पोहोचेन","मैं इतने समय में पहुँचूँगा"],
+["Preference","आवड","पसंद"],["Note for the kitchen","किचनसाठी सूचना","किचन के लिए नोट"],["Total","एकूण","कुल"],["Send order to the kitchen","ऑर्डर किचनला पाठवा","ऑर्डर किचन को भेजें"],
+["Your order goes straight to our kitchen on WhatsApp. Pay at the counter or on delivery.","तुमची ऑर्डर थेट आमच्या किचनला WhatsApp वर जाते. काउंटरवर किंवा डिलिव्हरीच्या वेळी पैसे द्या.","आपका ऑर्डर सीधे हमारे किचन को WhatsApp पर जाता है। काउंटर पर या डिलीवरी पर भुगतान करें।"],
+["Rest after your meal, rooms are right here.","जेवणानंतर आराम करा, खोल्या इथेच आहेत.","खाने के बाद आराम करें, कमरे यहीं हैं।"],
+["Almost done","जवळजवळ झाले","लगभग हो गया"],["Tap the green button, then press Send inside WhatsApp so the hotel receives it.","हिरव्या बटणावर टॅप करा, मग WhatsApp मध्ये Send दाबा म्हणजे हॉटेलला मिळेल.","हरे बटन पर टैप करें, फिर WhatsApp में Send दबाएँ ताकि होटल को मिल जाए।"],
+["Open WhatsApp","WhatsApp उघडा","WhatsApp खोलें"],["Copy text","मजकूर कॉपी करा","टेक्स्ट कॉपी करें"],["Call us instead","त्याऐवजी कॉल करा","इसके बजाय कॉल करें"],
+["If WhatsApp does not open, copy the text and send it to +91 73852 94202.","WhatsApp उघडले नाही तर मजकूर कॉपी करून +91 73852 94202 वर पाठवा.","WhatsApp न खुले तो टेक्स्ट कॉपी करके +91 73852 94202 पर भेजें।"],
+["Opening WhatsApp…","WhatsApp उघडत आहे…","WhatsApp खुल रहा है…"],["Not opening? Tap Copy text below and paste it in WhatsApp.","उघडत नाही? खाली मजकूर कॉपी करा आणि WhatsApp मध्ये पेस्ट करा.","नहीं खुल रहा? नीचे टेक्स्ट कॉपी करें और WhatsApp में पेस्ट करें।"],["Copied. Now paste it in WhatsApp","कॉपी झाले. आता WhatsApp मध्ये पेस्ट करा","कॉपी हो गया। अब WhatsApp में पेस्ट करें"],
+["Enquiry","चौकशी","पूछताछ"],["Guests","पाहुणे","मेहमान"],["Room","खोली","कमरा"],["Anything else?","आणखी काही?","और कुछ?"],["Send enquiry on WhatsApp","WhatsApp वर चौकशी पाठवा","WhatsApp पर पूछताछ भेजें"],
+["This is an enquiry, not a confirmed booking. We reply with availability and final rate.","ही फक्त चौकशी आहे, पक्की बुकिंग नाही. आम्ही उपलब्धता आणि अंतिम दर कळवू.","यह सिर्फ पूछताछ है, पक्की बुकिंग नहीं। हम उपलब्धता और अंतिम किराया बताएँगे।"],
+["Guest request","पाहुण्यांची विनंती","मेहमान का अनुरोध"],["Details (optional)","तपशील (ऐच्छिक)","विवरण (वैकल्पिक)"],["Send request on WhatsApp","WhatsApp वर विनंती पाठवा","WhatsApp पर अनुरोध भेजें"],["Our front desk gets your request straight away.","आमच्या फ्रंट डेस्कला तुमची विनंती लगेच मिळते.","हमारे फ्रंट डेस्क को आपका अनुरोध तुरंत मिलता है।"],
+["Search dishes, like fish or thali","पदार्थ शोधा, उदा. मच्छी किंवा थाळी","व्यंजन खोजें, जैसे मछली या थाली"],["Name","नाव","नाम"],["Full name","पूर्ण नाव","पूरा नाम"],["Late arrival, extra bed, etc.","उशिरा येणे, अतिरिक्त बेड, इ.","देर से आना, अतिरिक्त बेड, आदि"],["Less oil, extra roti, etc.","कमी तेल, जास्त पोळी, इ.","कम तेल, एक्स्ट्रा रोटी, आदि"],["Time or any other detail","वेळ किंवा इतर तपशील","समय या कोई अन्य विवरण"]
+];
+const MAP=new Map(L.map(r=>[r[0],r]));let LANG="en";const orig=new WeakMap();
+function trl(k){if(LANG==="en")return null;const i=LANG==="mr"?1:2,r=MAP.get(k);if(r)return r[i];
+  const m=k.match(/^View order · (\d+) items?$/);if(m)return (i==1?"ऑर्डर पहा · ":"ऑर्डर देखें · ")+m[1]+(i==1?" आयटम":" आइटम");return null;}
+function txNode(n){const par=n.parentNode;if(!par||["SCRIPT","STYLE","TEXTAREA","OPTION"].includes(par.tagName))return;
+  let o=orig.get(n);if(o===undefined){o=n.nodeValue;orig.set(n,o);}
+  const key=o.trim(),d=key&&trl(key);const v=d?o.replace(key,d):o;if(n.nodeValue!==v)n.nodeValue=v;}
+function txAll(root){if(root.nodeType===3)return txNode(root);const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())txNode(n);}
+function attrs(){document.querySelectorAll("[placeholder]:not(#loc)").forEach(e=>{if(e.dataset.ph===undefined)e.dataset.ph=e.placeholder;const r=LANG!=="en"&&MAP.get(e.dataset.ph);e.placeholder=r?r[LANG==="mr"?1:2]:e.dataset.ph;});}
+new MutationObserver(ms=>{if(LANG==="en")return;ms.forEach(m=>m.addedNodes.forEach(nd=>{if(nd.nodeType===1||nd.nodeType===3)txAll(nd);}));}).observe(document.body,{childList:true,subtree:true});
+function setLang(l){LANG=l;document.documentElement.lang=l;document.querySelectorAll("[data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===l));txAll(document.body);attrs();try{localStorage.setItem("onkar_lang",l)}catch(e){}}
+render();renderToday();setMode("Dine in");refresh();
+try{const sv=localStorage.getItem("onkar_lang");if(sv&&sv!=="en")setLang(sv);}catch(e){}
+</script>
+</body>
+</html>
